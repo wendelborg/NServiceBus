@@ -2248,6 +2248,7 @@ namespace NServiceBus.Sagas
         public NServiceBus.Sagas.SagaMetadata Find(System.Type sagaType) { }
         public NServiceBus.Sagas.SagaMetadata FindByEntity(System.Type entityType) { }
         public System.Collections.Generic.IEnumerator<NServiceBus.Sagas.SagaMetadata> GetEnumerator() { }
+        public bool TryFindByEntity(System.Type entityType, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out NServiceBus.Sagas.SagaMetadata? sagaMetadata) { }
         [System.Obsolete("Use \'SagaMetadata.CreateMany\' instead. Will be removed in version 11.0.0.", true)]
         public void Initialize(System.Collections.Generic.IEnumerable<System.Type> availableTypes) { }
         [System.Obsolete("Use \'SagaMetadata.CreateMany\' instead. Will be removed in version 11.0.0.", true)]

@@ -131,6 +131,35 @@ public class SagaModelTests
     }
 
     [Test]
+    public void TryFindByEntityReturnsMetadataForRegisteredEntity()
+    {
+        var model = GetModel(typeof(MySaga));
+
+        var found = model.TryFindByEntity(typeof(MyEntity), out var metadata);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(found, Is.True);
+            Assert.That(metadata, Is.Not.Null);
+            Assert.That(metadata.SagaEntityType, Is.EqualTo(typeof(MyEntity)));
+        }
+    }
+
+    [Test]
+    public void TryFindByEntityReturnsFalseForUnregisteredEntity()
+    {
+        var model = GetModel(typeof(MySaga));
+
+        var found = model.TryFindByEntity(typeof(string), out var metadata);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(found, Is.False);
+            Assert.That(metadata, Is.Null);
+        }
+    }
+
+    [Test]
     public void ValidateIfSagaEntityIsShared()
     {
         var model = GetModel(typeof(MySaga), typeof(MySaga2));
