@@ -84,18 +84,6 @@ public partial class SagaMetadataCollection : IEnumerable<SagaMetadata>
 
     internal void PreventChanges() => locked = true;
 
-    /// <summary>
-    /// Attempts to retrieve the <see cref="SagaMetadata" /> for the given entity type.
-    /// </summary>
-    /// <param name="entityType">The saga data entity type.</param>
-    /// <param name="sagaMetadata">The metadata if found.</param>
-    /// <returns><c>true</c> if a saga was found for the entity type; otherwise <c>false</c>.</returns>
-    public bool TryFindByEntity(Type entityType, [NotNullWhen(true)] out SagaMetadata? sagaMetadata)
-    {
-        ArgumentNullException.ThrowIfNull(entityType);
-        return byEntity.TryGetValue(entityType, out sagaMetadata);
-    }
-
     internal bool TryFind(Type sagaType, [NotNullWhen(true)] out SagaMetadata? sagaMetadata) => byType.TryGetValue(sagaType, out sagaMetadata);
 
     internal void VerifyIfEntitiesAreShared()
